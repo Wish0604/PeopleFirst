@@ -63,7 +63,7 @@ class _MapScreenState extends State<MapScreen> {
         .snapshots()
         .listen((snapshot) {
       if (!mounted) return;
-      _rawShelters = snapshot.docs.map((d) => d.data() as Map<String, dynamic>).toList();
+      _rawShelters = snapshot.docs.map((d) => d.data()).toList();
       _processShelters();
     });
   }
@@ -128,7 +128,7 @@ class _MapScreenState extends State<MapScreen> {
         _nearestShelter = nearest;
         _nearestShelterData = nearestData;
         _nearestDistanceMeters = minDistance;
-        _safeRoute = [_currentLocation!, nearest!];
+        _safeRoute = [_currentLocation!, nearest];
       }
     });
   }
